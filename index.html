@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS MPT — Combined Practice Exam 2</title>
+<style>
+  :root{
+    --paper:#F3F0E6;
+    --paper-dark:#EAE4D2;
+    --card:#FBF9F2;
+    --ink:#241F16;
+    --ink-soft:#5B5340;
+    --navy:#1F3864;
+    --navy-deep:#122542;
+    --gold:#B7791F;
+    --green:#1B5E3F;
+    --green-bg:#E4EFE8;
+    --red:#9B2A2A;
+    --red-bg:#F5E7E3;
+    --line:#CBBFA0;
+    --font-display:Georgia,'Iowan Old Style','Palatino Linotype','Times New Roman',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:'SF Mono','IBM Plex Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(31,56,100,0.06) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 60px;
+  }
+  .letterhead{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-bottom:3px solid var(--navy);
+    padding-bottom:10px;
+    margin-bottom:4px;
+  }
+  .letterhead .mark{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .letterhead .title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:20px;
+    color:var(--navy);
+    letter-spacing:0.01em;
+  }
+  .subline{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin:8px 0 22px;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- Card shell with torn/perforated top edge ---------- */
+  .sheet{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -14px rgba(31,25,10,0.35);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+    background:
+      radial-gradient(circle at 6px 0, transparent 3px, var(--paper) 3.5px) top left/12px 12px repeat-x;
+  }
+  .sheet-inner{padding:28px 24px 24px;}
+
+  /* ---------- Start screen ---------- */
+  .start h1{
+    font-family:var(--font-display);
+    font-size:28px;
+    line-height:1.25;
+    color:var(--navy);
+    margin:0 0 6px;
+  }
+  .start .tagline{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 22px;
+    line-height:1.5;
+  }
+  .instructions{
+    background:var(--paper-dark);
+    border:1px dashed var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+    margin-bottom:22px;
+  }
+  .instructions h2{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 10px;
+  }
+  .instructions ul{
+    margin:0; padding-left:18px;
+    font-size:13.5px;
+    line-height:1.75;
+    color:var(--ink);
+  }
+  .meta-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:24px;
+  }
+  .meta-cell{
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:10px 12px;
+    background:var(--paper);
+  }
+  .meta-cell .k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.1em;color:var(--ink-soft);text-transform:uppercase;}
+  .meta-cell .v{font-family:var(--font-display);font-size:18px;color:var(--navy);font-weight:700;}
+
+  button.primary{
+    width:100%;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:3px;
+    padding:15px 18px;
+    font-family:var(--font-body);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:background 0.15s ease, transform 0.1s ease;
+  }
+  button.primary:hover{background:var(--navy-deep);}
+  button.primary:active{transform:scale(0.99);}
+  button.primary:disabled{background:#B9B2A0;cursor:not-allowed;}
+  button.ghost{
+    width:100%;
+    background:transparent;
+    color:var(--navy);
+    border:1.5px solid var(--navy);
+    border-radius:3px;
+    padding:13px 18px;
+    font-family:var(--font-body);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .skip-link{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    width:100%;
+  }
+
+  /* ---------- Quiz header bar ---------- */
+  .quiz-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .qnum{color:var(--navy);font-weight:700;}
+  .timer{
+    padding:3px 9px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--paper-dark);
+    font-weight:700;
+    letter-spacing:0.03em;
+  }
+  .timer.low{color:var(--red);border-color:var(--red);}
+  .progress-track{
+    height:5px;
+    background:var(--paper-dark);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--gold), var(--navy));
+    width:0%;
+    transition:width 0.3s ease;
+  }
+  .section-chip{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    background:#E7DEC5;
+    border:1px solid var(--gold);
+    border-radius:20px;
+    padding:3px 10px;
+    margin-bottom:14px;
+  }
+  .qtext{
+    font-family:var(--font-display);
+    font-size:19px;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0 0 20px;
+  }
+  .qtext[dir="rtl"]{font-size:21px;line-height:2;text-align:right;}
+
+  /* ---------- OMR-style options ---------- */
+  .options{list-style:none;margin:0;padding:0;}
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:12px 10px;
+    border-radius:3px;
+    cursor:pointer;
+    border:1px solid transparent;
+    margin-bottom:6px;
+    transition:background 0.12s ease;
+  }
+  .option:hover{background:var(--paper-dark);}
+  .bubble{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:50%;
+    border:2px solid var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);
+    font-size:12px;
+    font-weight:700;
+    color:var(--navy);
+    background:var(--card);
+    margin-top:1px;
+  }
+  .option-text{
+    font-size:14.5px;
+    line-height:1.55;
+    padding-top:3px;
+    color:var(--ink);
+    flex:1;
+  }
+  .option-text[dir="rtl"]{font-size:16.5px;text-align:right;line-height:2;}
+  .option.selected .bubble{background:var(--navy);color:#fff;}
+  .option.correct{background:var(--green-bg);border-color:var(--green);}
+  .option.correct .bubble{background:var(--green);border-color:var(--green);color:#fff;}
+  .option.incorrect{background:var(--red-bg);border-color:var(--red);}
+  .option.incorrect .bubble{background:var(--red);border-color:var(--red);color:#fff;}
+  .option.disabled{cursor:default;}
+  .option.dim{opacity:0.55;}
+
+  .explain{
+    margin-top:16px;
+    padding:14px 16px;
+    border-left:3px solid var(--gold);
+    background:var(--paper-dark);
+    border-radius:0 3px 3px 0;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink);
+    display:none;
+  }
+  .explain[dir="rtl"]{border-left:none;border-right:3px solid var(--gold);font-size:15.5px;line-height:1.9;text-align:right;}
+  .explain.show{display:block;}
+  .explain .lbl{
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:5px;
+  }
+
+  .nav-row{margin-top:20px;}
+
+  /* ---------- Score screen ---------- */
+  .stamp-wrap{display:flex;justify-content:center;margin:6px 0 22px;}
+  .stamp{
+    border:3px double var(--navy);
+    border-radius:6px;
+    padding:16px 30px;
+    text-align:center;
+    transform:rotate(-2deg);
+  }
+  .stamp .score-big{
+    font-family:var(--font-mono);
+    font-size:44px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1;
+  }
+  .stamp .score-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .stamp.pass{border-color:var(--green);}
+  .stamp.pass .score-big{color:var(--green);}
+  .stamp.fail{border-color:var(--red);}
+  .stamp.fail .score-big{color:var(--red);}
+  .verdict{
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:16px;
+    margin-bottom:26px;
+    color:var(--ink);
+  }
+  .verdict b{color:var(--navy);}
+
+  .breakdown{margin-bottom:22px;}
+  .breakdown h2{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;
+  }
+  .bd-row{margin-bottom:11px;}
+  .bd-row .bd-top{
+    display:flex;justify-content:space-between;
+    font-size:12.5px;
+    margin-bottom:4px;
+    color:var(--ink);
+  }
+  .bd-row .bd-top span:last-child{font-family:var(--font-mono);color:var(--ink-soft);}
+  .bd-bar{height:7px;background:var(--paper-dark);border-radius:4px;overflow:hidden;}
+  .bd-fill{height:100%;background:var(--navy);}
+
+  .review-toggle{
+    display:block;width:100%;text-align:center;
+    background:none;border:1px solid var(--line);
+    padding:12px;border-radius:3px;
+    font-family:var(--font-body);font-size:13.5px;
+    color:var(--navy);cursor:pointer;margin-bottom:16px;
+  }
+  .review-list{display:none;}
+  .review-list.show{display:block;}
+  .review-item{
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+  }
+  .review-item:last-child{border-bottom:none;}
+  .review-item .rq{font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--ink);}
+  .review-item .rq[dir="rtl"]{text-align:right;font-size:15px;}
+  .review-item .ra{font-size:12.5px;margin-bottom:3px;}
+  .review-item .ra.wrong{color:var(--red);}
+  .review-item .ra.right{color:var(--green);}
+  .review-item .rex{font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.5;}
+  .review-tag{
+    font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:4px;display:block;
+  }
+
+  footer.foot{
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:24px;
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:480px){
+    .letterhead .title{font-size:17px;}
+    .qtext{font-size:17px;}
+    .stamp{padding:14px 22px;}
+    .stamp .score-big{font-size:36px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =======================================================
+   QUESTION BANK 2 — 100 NEW questions across 7 sections.
+   No overlap with Quiz 1's question bank.
+   correctIndex always 0 in source; runtime shuffle
+   randomizes option order (and therefore the answer
+   letter) independently for every question, every run.
+   ======================================================= */
+const QUESTIONS = [
+  // ---------------- ENGLISH (15) ----------------
+  {section:"English", question:"'Since 2020' typically pairs with which tense?", options:["Perfect tense","Simple past tense","Future simple tense","Present continuous tense"], correctIndex:0, explanation:"'Since' pairs with a fixed point in time and takes a Perfect tense; 'for' pairs with a duration."},
+  {section:"English", question:"Choose the correctly formed sentence using a single shared idea.", options:["Bread and butter is my breakfast.","Bread and butter are my breakfast.","Bread and butter am my breakfast.","Bread and butter being my breakfast."], correctIndex:0, explanation:"Two singular subjects joined by 'and' normally take a plural verb, except when they refer to one combined idea."},
+  {section:"English", question:"Choose the correct article: '___ hour has passed since he left.'", options:["An","A","The (only)","No article needed"], correctIndex:0, explanation:"'An' is used before a vowel SOUND — 'hour' begins with a silent 'h', so it takes 'an', not 'a'."},
+  {section:"English", question:"'He confided ___ his friend.' Choose the correct preposition.", options:["in","on","at","of"], correctIndex:0, explanation:"'Confide' is followed by the preposition 'in' when referring to sharing a secret with someone."},
+  {section:"English", question:"'She is married ___ a doctor.' Choose the correct preposition.", options:["to","with","for","of"], correctIndex:0, explanation:"'Married' is followed by 'to', not 'with' — a common FPSC preposition trap."},
+  {section:"English", question:"Choose the correct passive voice of 'He can do it.'", options:["It can be done by him.","It can done by him.","It is done by him.","It was done by him."], correctIndex:0, explanation:"Modal verbs form the passive as modal + be + past participle: 'can do' → 'can be done'."},
+  {section:"English", question:"Choose the correct passive form of the imperative 'Close the door.'", options:["Let the door be closed.","The door is closed.","Close the door by someone.","The door was closed."], correctIndex:0, explanation:"Imperative sentences are made passive using the structure 'Let + object + be + past participle'."},
+  {section:"English", question:"Choose the correct reported speech: He asked, 'Where do you live?'", options:["He asked where I lived.","He asked where do I live.","He asked that where I lived.","He asked where I live."], correctIndex:0, explanation:"Wh-questions keep the question word but revert to normal statement word order in reported speech, with the tense shifted back."},
+  {section:"English", question:"Choose the correct comparative form of 'bad'.", options:["worse","badder","more bad","baddest"], correctIndex:0, explanation:"'Bad' has the irregular comparative form 'worse' (superlative: worst)."},
+  {section:"English", question:"Choose the correctly used word: 'The car remained ___ for hours outside the office.'", options:["stationary","stationery","stationed only","static only"], correctIndex:0, explanation:"'Stationary' (not moving) is the correct adjective here; 'stationery' refers to writing materials."},
+  {section:"English", question:"'He is good at ___.' Choose the correct verb form.", options:["swimming","swim","to swim","swam"], correctIndex:0, explanation:"A gerund (V-ing) follows a preposition such as 'at' — 'good at swimming', not 'good at swim'."},
+  {section:"English", question:"Choose the one-word substitution for 'A person who loves and collects books'.", options:["Bibliophile","Philanthropist","Novice","Psephologist"], correctIndex:0, explanation:"A bibliophile is a person who has a great love for books."},
+  {section:"English", question:"Choose the one-word substitution for 'One who studies elections'.", options:["Psephologist","Archaeologist","Philanthropist","Bibliophile"], correctIndex:0, explanation:"A psephologist studies elections, voting patterns, and trends."},
+  {section:"English", question:"Choose the meaning of the idiom 'to bear the brunt'.", options:["To face the main impact of something difficult","To celebrate a victory","To avoid responsibility","To start a new task"], correctIndex:0, explanation:"'To bear the brunt' means to face the main force or impact of something difficult."},
+  {section:"English", question:"Choose the correct zero-conditional sentence.", options:["If you heat water, it boils.","If you heat water, it will boil.","If you heated water, it boiled.","If you heat water, it boiled."], correctIndex:0, explanation:"The zero conditional (If + present, present) is used for general truths and scientific facts."},
+
+  // ---------------- SCIENCE & ABILITY (15) ----------------
+  {section:"Science & Ability", question:"A shirt costing Rs. 800 is sold at a 15% discount. What is the selling price?", options:["Rs. 680","Rs. 700","Rs. 720","Rs. 750"], correctIndex:0, explanation:"SP = 800 × (1 − 0.15) = 800 × 0.85 = Rs. 680."},
+  {section:"Science & Ability", question:"Find the simple interest on Rs. 15,000 at 6% per annum for 3 years.", options:["Rs. 2,700","Rs. 2,500","Rs. 3,000","Rs. 2,400"], correctIndex:0, explanation:"SI = (P×R×T)/100 = (15000×6×3)/100 = Rs. 2,700."},
+  {section:"Science & Ability", question:"An item is sold at a 20% profit for Rs. 1,200. What was the cost price?", options:["Rs. 1,000","Rs. 960","Rs. 1,050","Rs. 1,100"], correctIndex:0, explanation:"CP × 1.2 = 1200, so CP = 1200 ÷ 1.2 = Rs. 1,000."},
+  {section:"Science & Ability", question:"What is the HCF of 18 and 24?", options:["6","4","8","12"], correctIndex:0, explanation:"The highest common factor shared by 18 and 24 is 6."},
+  {section:"Science & Ability", question:"What is the LCM of 4 and 6?", options:["12","18","24","8"], correctIndex:0, explanation:"The lowest common multiple of 4 and 6 is 12."},
+  {section:"Science & Ability", question:"A car travels 150 km in 2.5 hours. What is its average speed?", options:["60 km/h","50 km/h","65 km/h","55 km/h"], correctIndex:0, explanation:"Speed = Distance ÷ Time = 150 ÷ 2.5 = 60 km/h."},
+  {section:"Science & Ability", question:"A can finish a job in 12 days and B can finish it in 24 days. Working together, how many days will they take?", options:["8 days","10 days","6 days","16 days"], correctIndex:0, explanation:"Combined rate = 1/12 + 1/24 = 3/24 = 1/8, so together they take 8 days."},
+  {section:"Science & Ability", question:"A trapezium has parallel sides of 8 cm and 12 cm and a height of 5 cm. What is its area?", options:["50 cm²","40 cm²","60 cm²","45 cm²"], correctIndex:0, explanation:"Area = ½(a+b) × height = ½(8+12) × 5 = 50 cm²."},
+  {section:"Science & Ability", question:"A right triangle has base 3 cm and perpendicular 4 cm. What is the length of the hypotenuse?", options:["5 cm","6 cm","7 cm","4.5 cm"], correctIndex:0, explanation:"By the Pythagoras theorem, hypotenuse² = 3² + 4² = 9+16 = 25, so hypotenuse = 5 cm."},
+  {section:"Science & Ability", question:"A die is thrown once. What is the probability of getting a number that is a multiple of 3?", options:["1/3","1/2","1/6","2/3"], correctIndex:0, explanation:"Multiples of 3 on a die are 3 and 6, giving 2 favourable outcomes out of 6, i.e. 1/3."},
+  {section:"Science & Ability", question:"Simplify: a⁵ ÷ a².", options:["a³","a¹⁰","a⁷","a²·⁵"], correctIndex:0, explanation:"Using the law of exponents aᵐ/aⁿ = aᵐ⁻ⁿ, a⁵ ÷ a² = a³."},
+  {section:"Science & Ability", question:"A cube, painted on all faces, is cut into 27 (3×3×3) smaller cubes. How many of the small cubes have exactly 3 painted faces (corner cubes)?", options:["8","12","6","1"], correctIndex:0, explanation:"A cube always has exactly 8 corners, so 8 small cubes have 3 painted faces regardless of how many pieces it is cut into."},
+  {section:"Science & Ability", question:"Using Ohm's Law (V = IR), find the voltage when current I = 2A and resistance R = 5Ω.", options:["10 V","7 V","2.5 V","12 V"], correctIndex:0, explanation:"V = I × R = 2 × 5 = 10 Volts."},
+  {section:"Science & Ability", question:"Which is the largest planet in the Solar System?", options:["Jupiter","Saturn","Neptune","Earth"], correctIndex:0, explanation:"Jupiter is the largest planet in our Solar System by both mass and volume."},
+  {section:"Science & Ability", question:"On the pH scale, what value represents a neutral substance?", options:["7","0","14","1"], correctIndex:0, explanation:"The pH scale runs 0–14; 7 is neutral, below 7 is acidic, and above 7 is basic."},
+
+  // ---------------- PAKISTAN AFFAIRS (15) ----------------
+  {section:"Pakistan Affairs", question:"In which year was the All-India Muslim League founded?", options:["1906","1885","1913","1916"], correctIndex:0, explanation:"The All-India Muslim League was founded in 1906."},
+  {section:"Pakistan Affairs", question:"The All-India Muslim League was founded in which city?", options:["Dhaka","Lahore","Aligarh","Lucknow"], correctIndex:0, explanation:"The Muslim League was founded in Dhaka in 1906."},
+  {section:"Pakistan Affairs", question:"The 1956 Constitution declared Pakistan to be:", options:["An Islamic Republic","A Presidential Republic","A Secular State","A Confederation"], correctIndex:0, explanation:"The 1956 Constitution declared Pakistan an Islamic Republic under a parliamentary system."},
+  {section:"Pakistan Affairs", question:"The 1962 Constitution, introduced under Ayub Khan, established which system of government?", options:["Presidential system","Parliamentary system","Federal-confederal system","Military council system"], correctIndex:0, explanation:"The 1962 Constitution introduced a presidential system of government under Ayub Khan."},
+  {section:"Pakistan Affairs", question:"The 8th Amendment (1985) added which controversial article, later repealed?", options:["Article 58(2)(b)","Article 2A","Article 6","Article 25"], correctIndex:0, explanation:"The 8th Amendment added Article 58(2)(b), giving the President power to dissolve the National Assembly."},
+  {section:"Pakistan Affairs", question:"What is Pakistan's national language?", options:["Urdu","English","Punjabi","Sindhi"], correctIndex:0, explanation:"Urdu is Pakistan's national language, while English is the official language of government and courts."},
+  {section:"Pakistan Affairs", question:"What is Pakistan's national flower?", options:["Jasmine","Rose","Tulip","Lily"], correctIndex:0, explanation:"Jasmine is Pakistan's national flower."},
+  {section:"Pakistan Affairs", question:"What is Pakistan's national animal?", options:["Markhor","Chukar","Deodar","Snow Leopard"], correctIndex:0, explanation:"The Markhor, a wild goat species, is Pakistan's national animal."},
+  {section:"Pakistan Affairs", question:"Tarbela Dam, one of the world's largest earth-filled dams, is built on which river?", options:["Indus","Jhelum","Chenab","Ravi"], correctIndex:0, explanation:"Tarbela Dam is built on the Indus River in Khyber Pakhtunkhwa."},
+  {section:"Pakistan Affairs", question:"Who was the first Governor-General of Pakistan?", options:["Muhammad Ali Jinnah","Liaquat Ali Khan","Iskander Mirza","Ayub Khan"], correctIndex:0, explanation:"Quaid-e-Azam Muhammad Ali Jinnah served as Pakistan's first Governor-General from 1947 to 1948."},
+  {section:"Pakistan Affairs", question:"Who was Pakistan's longest-serving military ruler?", options:["General Muhammad Zia-ul-Haq","General Ayub Khan","General Pervez Musharraf","General Yahya Khan"], correctIndex:0, explanation:"General Zia-ul-Haq ruled from 1977 to 1988, making him Pakistan's longest-serving military ruler."},
+  {section:"Pakistan Affairs", question:"What is Pakistan's highest civil award?", options:["Nishan-e-Pakistan","Nishan-e-Haider","Sitara-e-Imtiaz","Hilal-e-Pakistan"], correctIndex:0, explanation:"Nishan-e-Pakistan is the highest civilian award of Pakistan."},
+  {section:"Pakistan Affairs", question:"What is Pakistan's highest military award?", options:["Nishan-e-Haider","Nishan-e-Pakistan","Sitara-e-Jurat","Tamgha-e-Basalat"], correctIndex:0, explanation:"Nishan-e-Haider is Pakistan's highest military gallantry award."},
+  {section:"Pakistan Affairs", question:"Pakistan's national flag was formally adopted on:", options:["11 August 1947","14 August 1947","23 March 1940","23 March 1956"], correctIndex:0, explanation:"The national flag was adopted on 11 August 1947, three days before independence."},
+  {section:"Pakistan Affairs", question:"The Pakistan Atomic Energy Commission (PAEC) was established in:", options:["1956","1947","1965","1974"], correctIndex:0, explanation:"PAEC was established in 1956 to oversee Pakistan's nuclear programme."},
+
+  // ---------------- ISLAMIC STUDIES (14) ----------------
+  {section:"Islamic Studies", question:"How many Articles of Faith (Iman-e-Mufassal) are there in Islam?", options:["Six","Five","Four","Seven"], correctIndex:0, explanation:"There are six Articles of Faith: belief in Allah, Angels, Revealed Books, Prophets, the Day of Judgment, and Divine Destiny."},
+  {section:"Islamic Studies", question:"Which angel brought the divine revelation to Prophet Muhammad (PBUH)?", options:["Angel Jibreel (Gabriel)","Angel Mikael","Angel Israfil","Angel Izrael"], correctIndex:0, explanation:"The Quran was revealed to the Prophet (PBUH) through Angel Jibreel (Gabriel)."},
+  {section:"Islamic Studies", question:"Which is the longest Surah in the Holy Quran?", options:["Al-Baqarah","Al-Kausar","Al-Ikhlas","Yaseen"], correctIndex:0, explanation:"Surah Al-Baqarah is the longest chapter in the Quran."},
+  {section:"Islamic Studies", question:"Which is the shortest Surah in the Holy Quran?", options:["Al-Kausar","Al-Fatiha","Al-Ikhlas","An-Nas"], correctIndex:0, explanation:"Surah Al-Kausar is the shortest Surah in the Quran, with only three verses."},
+  {section:"Islamic Studies", question:"Surahs revealed before the Prophet's migration to Madinah are classified as:", options:["Makki","Madani","Both equally","Neither"], correctIndex:0, explanation:"Surahs revealed before the Hijrah (migration) are classified as Makki; those after are Madani."},
+  {section:"Islamic Studies", question:"Which caliph introduced the Islamic (Hijri) calendar?", options:["Hazrat Umar (RA)","Hazrat Abu Bakr (RA)","Hazrat Usman (RA)","Hazrat Ali (RA)"], correctIndex:0, explanation:"Hazrat Umar (RA) introduced the Hijri calendar during his caliphate, along with several administrative reforms."},
+  {section:"Islamic Studies", question:"The Nisab (minimum threshold) for Zakat on gold is approximately how much?", options:["87.48 grams","50 grams","100 grams","612 grams"], correctIndex:0, explanation:"The Nisab for gold is approximately 87.48 grams (the figure for silver is around 612.36 grams)."},
+  {section:"Islamic Studies", question:"Walking between the hills of Safa and Marwah during Hajj is called:", options:["Sa'ee","Tawaf","Rami","Ihram"], correctIndex:0, explanation:"Sa'ee is the ritual of walking between Safa and Marwah, commemorating Hajira's search for water."},
+  {section:"Islamic Studies", question:"Which pilgrimage is voluntary and can be performed at any time of year?", options:["Umrah","Hajj","Both are voluntary","Neither is voluntary"], correctIndex:0, explanation:"Umrah, the 'lesser pilgrimage', is voluntary and not time-bound, unlike Hajj."},
+  {section:"Islamic Studies", question:"Who founded the Hanafi school of Islamic jurisprudence (Fiqh)?", options:["Imam Abu Hanifa","Imam Malik ibn Anas","Imam al-Shafi'i","Imam Ahmad ibn Hanbal"], correctIndex:0, explanation:"The Hanafi school was founded by Imam Abu Hanifa."},
+  {section:"Islamic Studies", question:"Sahih Muslim, one of the six authentic hadith collections, was compiled by:", options:["Imam Muslim ibn al-Hajjaj","Imam Muhammad al-Bukhari","Imam al-Tirmidhi","Imam Abu Dawood"], correctIndex:0, explanation:"Sahih Muslim was compiled by Imam Muslim ibn al-Hajjaj."},
+  {section:"Islamic Studies", question:"'Ashra Mubashra' refers to:", options:["Ten companions given glad tidings of Paradise by the Prophet (PBUH)","The first ten verses of the Quran","The ten days of Dhul-Hijjah","The ten commandments"], correctIndex:0, explanation:"Ashra Mubashra are the ten companions explicitly promised Paradise by the Prophet (PBUH)."},
+  {section:"Islamic Studies", question:"The Battle of the Trench (Khandaq) took place in which year (A.H.)?", options:["5 A.H.","2 A.H.","6 A.H.","8 A.H."], correctIndex:0, explanation:"The Battle of the Trench took place in 5 A.H., where a defensive trench repelled a large confederate siege of Madinah."},
+  {section:"Islamic Studies", question:"Which Islamic empire had its capital at Damascus?", options:["Umayyad Caliphate","Abbasid Caliphate","Ottoman Empire","Mughal Empire"], correctIndex:0, explanation:"The Umayyad Caliphate (661–750 CE) was centred in Damascus."},
+
+  // ---------------- CURRENT AFFAIRS (14) ----------------
+  {section:"Current Affairs", question:"The World Bank is headquartered in:", options:["Washington D.C.","Geneva","New York","Brussels"], correctIndex:0, explanation:"The World Bank, established in 1944, is headquartered in Washington D.C., USA."},
+  {section:"Current Affairs", question:"The World Trade Organization (WTO) was established in:", options:["1995","1944","1948","2001"], correctIndex:0, explanation:"The WTO was established in 1995 and is headquartered in Geneva, Switzerland."},
+  {section:"Current Affairs", question:"SAARC (South Asian Association for Regional Cooperation) is headquartered in:", options:["Kathmandu, Nepal","New Delhi, India","Dhaka, Bangladesh","Islamabad, Pakistan"], correctIndex:0, explanation:"SAARC, founded in 1985, is headquartered in Kathmandu, Nepal."},
+  {section:"Current Affairs", question:"NATO (North Atlantic Treaty Organization) was founded in:", options:["1949","1945","1955","1961"], correctIndex:0, explanation:"NATO was founded in 1949 and is headquartered in Brussels, Belgium."},
+  {section:"Current Affairs", question:"Pakistan's Special Investment Facilitation Council (SIFC) was established in:", options:["2023","2021","2019","2024"], correctIndex:0, explanation:"SIFC was established in 2023 to coordinate efforts to attract foreign investment."},
+  {section:"Current Affairs", question:"Pakistan was placed on the FATF grey list in which year?", options:["2018","2016","2020","2014"], correctIndex:0, explanation:"Pakistan was placed on the FATF grey list in 2018 and was removed from it in October 2022."},
+  {section:"Current Affairs", question:"Which Pakistani institution is primarily responsible for investigating and prosecuting corruption cases?", options:["National Accountability Bureau (NAB)","Federal Investigation Agency (FIA)","Election Commission of Pakistan (ECP)","Securities & Exchange Commission (SECP)"], correctIndex:0, explanation:"NAB investigates and prosecutes corruption cases in Pakistan."},
+  {section:"Current Affairs", question:"Which institution is responsible for tax collection and customs administration in Pakistan?", options:["Federal Board of Revenue (FBR)","State Bank of Pakistan (SBP)","NADRA","SECP"], correctIndex:0, explanation:"The Federal Board of Revenue (FBR) handles tax collection and customs administration."},
+  {section:"Current Affairs", question:"UNESCO primarily focuses on:", options:["Education, science, and culture","Refugee protection","Nuclear safety","Labour rights"], correctIndex:0, explanation:"UNESCO promotes cooperation in education, science, and culture worldwide."},
+  {section:"Current Affairs", question:"Interpol, the international police cooperation body, is headquartered in:", options:["Lyon, France","The Hague, Netherlands","Geneva, Switzerland","Vienna, Austria"], correctIndex:0, explanation:"Interpol is headquartered in Lyon, France."},
+  {section:"Current Affairs", question:"The IAEA's (International Atomic Energy Agency) main mandate concerns:", options:["Nuclear safety and non-proliferation","Maritime law","Agricultural subsidies","Internet governance"], correctIndex:0, explanation:"The IAEA promotes the safe and peaceful use of nuclear technology and monitors non-proliferation."},
+  {section:"Current Affairs", question:"Which UN body is primarily concerned with children's welfare and rights?", options:["UNICEF","UNHCR","ILO","UNDP"], correctIndex:0, explanation:"UNICEF focuses on children's welfare and rights worldwide."},
+  {section:"Current Affairs", question:"The Economic Cooperation Organization (ECO) counts Pakistan as a:", options:["Founding member","Observer only","Non-member","Suspended member"], correctIndex:0, explanation:"Pakistan is a founding member of the Economic Cooperation Organization (ECO)."},
+  {section:"Current Affairs", question:"Pakistan's status within the Commonwealth of Nations is best described as:", options:["A member, with periods of suspension historically","Never a member","A founding member only, no longer active","An observer state"], correctIndex:0, explanation:"Pakistan is a member of the Commonwealth of Nations, though it has faced periods of suspension historically."},
+
+  // ---------------- URDU (8) ----------------
+  {section:"Urdu", dir:"rtl", question:"'لڑکا' کی مؤنث کیا ہے؟", options:["لڑکی","لڑکیاں","لڑکوں","لڑکاں"], correctIndex:0, explanation:"'لڑکا' کی مؤنث 'لڑکی' ہے۔"},
+  {section:"Urdu", dir:"rtl", question:"'فعل الزم' کی مثال کون سی ہے؟", options:["وہ سویا۔","اس نے کتاب پڑھی۔","اس نے خط لکھا۔","میں نے کھانا کھایا۔"], correctIndex:0, explanation:"فعل الزم وہ فعل ہے جس کا اثر صرف فاعل تک محدود ہو، جیسے 'وہ سویا۔'"},
+  {section:"Urdu", dir:"rtl", question:"'نعت' کس موضوع پر لکھی جاتی ہے؟", options:["حضور نبی کریم ﷺ کی شان میں","اللہ تعالٰی کی تعریف میں","وطن کی محبت میں","دوستی کے موضوع پر"], correctIndex:0, explanation:"نعت حضور نبی کریم ﷺ کی شان میں لکھی جانے والی نظم ہے۔"},
+  {section:"Urdu", dir:"rtl", question:"'چراغ تلے اندھیرا' کا مطلب کیا ہے؟", options:["قریب کی چیز نظر نہ آنا","روشنی کا نہ ہونا","رات کا اندھیرا","غربت"], correctIndex:0, explanation:"اس محاورے کا مطلب ہے کہ قریب کی چیز اکثر نظر نہیں آتی۔"},
+  {section:"Urdu", dir:"rtl", question:"'انصاف' کا متضاد لفظ کیا ہے؟", options:["ظلم","عدل","حق","قانون"], correctIndex:0, explanation:"انصاف کا متضاد لفظ ظلم ہے۔"},
+  {section:"Urdu", dir:"rtl", question:"'فعل معاون' کس کام آتا ہے؟", options:["زمانہ ظاہر کرنے میں","فاعل بتانے میں","مفعول بتانے میں","صفت بتانے میں"], correctIndex:0, explanation:"فعل معاون اصل فعل کے ساتھ مل کر زمانہ ظاہر کرتا ہے، جیسے ہے، تھا، گا۔"},
+  {section:"Urdu", dir:"rtl", question:"'جس کی الٹھی اسی کی بھینس' کا مفہوم کیا ہے؟", options:["طاقتور کا غلبہ","اتحاد میں طاقت","بدانتظامی کی انتہا","ظاہر اور باطن میں فرق"], correctIndex:0, explanation:"اس ضرب المثل کا مطلب ہے کہ طاقتور اپنی مرضی چلاتا ہے۔"},
+  {section:"Urdu", dir:"rtl", question:"'علم' کا متضاد لفظ کیا ہے؟", options:["جہالت","دانش","حکمت","آگہی"], correctIndex:0, explanation:"علم کا متضاد لفظ جہالت ہے۔"},
+
+  // ---------------- GENERAL KNOWLEDGE (19) ----------------
+  {section:"General Knowledge", question:"Which is the largest continent by area?", options:["Asia","Africa","North America","Europe"], correctIndex:0, explanation:"Asia is the largest continent in the world by both area and population."},
+  {section:"General Knowledge", question:"Which is the smallest continent by area?", options:["Australia","Europe","Antarctica","South America"], correctIndex:0, explanation:"Australia (Oceania) is the smallest continent by land area."},
+  {section:"General Knowledge", question:"Which is the longest river in Asia?", options:["Yangtze River","Ganges River","Mekong River","Indus River"], correctIndex:0, explanation:"The Yangtze River in China is the longest river in Asia."},
+  {section:"General Knowledge", question:"Which is the deepest ocean trench in the world?", options:["Mariana Trench","Puerto Rico Trench","Java Trench","Tonga Trench"], correctIndex:0, explanation:"The Mariana Trench in the Pacific Ocean is the deepest known point in the world's oceans."},
+  {section:"General Knowledge", question:"Which is the largest island in the world?", options:["Greenland","Madagascar","Borneo","New Guinea"], correctIndex:0, explanation:"Greenland is the largest island in the world by area."},
+  {section:"General Knowledge", question:"Who was the first man to walk on the Moon?", options:["Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn"], correctIndex:0, explanation:"Neil Armstrong became the first man to walk on the Moon during the Apollo 11 mission in 1969."},
+  {section:"General Knowledge", question:"Who was the first woman to travel into space?", options:["Valentina Tereshkova","Sally Ride","Yuri Gagarin's colleague","Amelia Earhart"], correctIndex:0, explanation:"Valentina Tereshkova of the USSR became the first woman in space in 1963."},
+  {section:"General Knowledge", question:"Who was the first Secretary-General of the United Nations?", options:["Trygve Lie","Kofi Annan","Dag Hammarskjöld","U Thant"], correctIndex:0, explanation:"Trygve Lie of Norway served as the first UN Secretary-General."},
+  {section:"General Knowledge", question:"Along with Tenzing Norgay, who was the first person to climb Mount Everest?", options:["Sir Edmund Hillary","Reinhold Messner","George Mallory","Junko Tabei"], correctIndex:0, explanation:"Sir Edmund Hillary and Tenzing Norgay were the first climbers to reach the summit of Everest, in 1953."},
+  {section:"General Knowledge", question:"How many official languages does the United Nations have?", options:["Six","Five","Four","Eight"], correctIndex:0, explanation:"The UN has six official languages: Arabic, Chinese, English, French, Russian, and Spanish."},
+  {section:"General Knowledge", question:"International Mother Language Day is observed on:", options:["21 February","8 March","5 June","10 December"], correctIndex:0, explanation:"International Mother Language Day is observed annually on 21 February."},
+  {section:"General Knowledge", question:"Human Rights Day is observed on:", options:["10 December","21 September","24 October","1 October"], correctIndex:0, explanation:"Human Rights Day is observed annually on 10 December."},
+  {section:"General Knowledge", question:"Which ancient civilization, located between the Tigris and Euphrates rivers, is often called the 'Cradle of Civilization'?", options:["Mesopotamia","Ancient Egypt","Ancient Greece","Ancient Rome"], correctIndex:0, explanation:"Mesopotamia is often called the 'Cradle of Civilization' and is credited with inventing writing (cuneiform)."},
+  {section:"General Knowledge", question:"The sites of Mohenjo-daro and Harappa belong to which ancient civilization?", options:["Indus Valley Civilization","Mesopotamian Civilization","Egyptian Civilization","Persian Civilization"], correctIndex:0, explanation:"Mohenjo-daro and Harappa are major sites of the Indus Valley Civilization, located in present-day Pakistan."},
+  {section:"General Knowledge", question:"The Strait of Hormuz links the Persian Gulf to which body of water?", options:["Gulf of Oman","Red Sea","Arabian Sea","Mediterranean Sea"], correctIndex:0, explanation:"The Strait of Hormuz, a critical global oil transit route, links the Persian Gulf to the Gulf of Oman."},
+  {section:"General Knowledge", question:"Who is credited with inventing the printing press (movable type)?", options:["Johannes Gutenberg","Thomas Edison","Alexander Graham Bell","Tim Berners-Lee"], correctIndex:0, explanation:"Johannes Gutenberg invented the movable-type printing press around 1440."},
+  {section:"General Knowledge", question:"Who invented the World Wide Web?", options:["Tim Berners-Lee","Bill Gates","Steve Jobs","Alan Turing"], correctIndex:0, explanation:"Tim Berners-Lee invented the World Wide Web."},
+  {section:"General Knowledge", question:"'The Wealth of Nations' was written by:", options:["Adam Smith","Karl Marx","John Locke","David Ricardo"], correctIndex:0, explanation:"Adam Smith wrote 'The Wealth of Nations', a foundational work of classical economics."},
+  {section:"General Knowledge", question:"George Orwell is best known for writing which two novels?", options:["1984 and Animal Farm","War and Peace and Anna Karenina","The Origin of Species and Descent of Man","The Communist Manifesto and Das Kapital"], correctIndex:0, explanation:"George Orwell is best known for '1984' and 'Animal Farm'."},
+];
+
+/* =======================================================
+   APP ENGINE
+   ======================================================= */
+const TOTAL_TIME_SECONDS = 100 * 60; // 1 minute per question, matching real MPT pacing
+const PASS_PERCENT = 33;
+
+let deck = [];
+let currentIndex = 0;
+let userAnswers = []; // {selected, correct, section}
+let timeLeft = TOTAL_TIME_SECONDS;
+let timerHandle = null;
+let answeredCurrent = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareQuestion(q){
+  const idx = shuffle([0,1,2,3]);
+  const newOptions = idx.map(i => q.options[i]);
+  const newCorrect = idx.indexOf(q.correctIndex);
+  return {...q, options:newOptions, correctIndex:newCorrect};
+}
+
+function startQuiz(){
+  deck = shuffle(QUESTIONS).map(prepareQuestion);
+  currentIndex = 0;
+  userAnswers = [];
+  timeLeft = TOTAL_TIME_SECONDS;
+  answeredCurrent = false;
+  renderQuestion();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(tick, 1000);
+}
+
+function tick(){
+  timeLeft--;
+  if(timeLeft <= 0){
+    clearInterval(timerHandle);
+    timeLeft = 0;
+    finishQuiz();
+    return;
+  }
+  const tEl = document.getElementById("timerVal");
+  if(tEl){
+    tEl.textContent = formatTime(timeLeft);
+    tEl.parentElement.classList.toggle("low", timeLeft < 300);
+  }
+}
+
+function formatTime(s){
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+}
+
+function selectOption(qIndex, optIndex){
+  if(answeredCurrent) return;
+  answeredCurrent = true;
+  const q = deck[qIndex];
+  const isCorrect = optIndex === q.correctIndex;
+  userAnswers[qIndex] = {selected:optIndex, correct:isCorrect, section:q.section};
+
+  document.querySelectorAll(".option").forEach((el,i)=>{
+    el.classList.add("disabled");
+    if(i === q.correctIndex) el.classList.add("correct");
+    else if(i === optIndex) el.classList.add("incorrect");
+    else el.classList.add("dim");
+  });
+  const ex = document.getElementById("explainBox");
+  if(ex) ex.classList.add("show");
+  const nextBtn = document.getElementById("nextBtn");
+  if(nextBtn) nextBtn.disabled = false;
+}
+
+function skipCurrent(){
+  if(answeredCurrent) return;
+  const q = deck[currentIndex];
+  userAnswers[currentIndex] = {selected:-1, correct:false, section:q.section};
+  goNext();
+}
+
+function goNext(){
+  if(currentIndex < deck.length - 1){
+    currentIndex++;
+    answeredCurrent = false;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  clearInterval(timerHandle);
+  renderScore();
+}
+
+function renderQuestion(){
+  const q = deck[currentIndex];
+  const dir = q.dir === "rtl" ? "rtl" : "ltr";
+  const pct = Math.round((currentIndex/deck.length)*100);
+  const letters = ["A","B","C","D"];
+
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="letterhead">
+      <div class="mark">FPSC · CSS · MPT</div>
+      <div class="title">Combined Practice Exam 2</div>
+    </div>
+    <div class="subline">
+      <span>100 Questions · All Sections</span>
+      <span>No Negative Marking</span>
+    </div>
+    <div class="quiz-topbar">
+      <span class="qnum">Question ${currentIndex+1} / ${deck.length}</span>
+      <span class="timer"><span id="timerVal">${formatTime(timeLeft)}</span></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="sheet">
+      <div class="sheet-inner">
+        <span class="section-chip">${q.section}</span>
+        <p class="qtext" dir="${dir}">${q.question}</p>
+        <ul class="options" id="optionsList">
+          ${q.options.map((opt,i)=>`
+            <li class="option" data-i="${i}">
+              <span class="bubble">${letters[i]}</span>
+              <span class="option-text" dir="${dir}">${opt}</span>
+            </li>`).join("")}
+        </ul>
+        <div class="explain" id="explainBox" dir="${dir}">
+          <span class="lbl">${dir==="rtl" ? "وضاحت" : "Why?"}</span>
+          ${q.explanation}
+        </div>
+        <div class="nav-row">
+          <button class="primary" id="nextBtn" disabled>${currentIndex === deck.length-1 ? "Finish Exam" : "Next Question →"}</button>
+          <button class="skip-link" id="skipBtn">Skip this question</button>
+        </div>
+      </div>
+    </div>
+    <footer class="foot">CSS MPT PREP · QUIZ 2 · PRACTICE ONLY · NOT AN OFFICIAL FPSC DOCUMENT</footer>
+  `;
+
+  document.querySelectorAll(".option").forEach(el=>{
+    el.addEventListener("click", ()=> selectOption(currentIndex, parseInt(el.dataset.i)));
+  });
+  document.getElementById("nextBtn").addEventListener("click", goNext);
+  document.getElementById("skipBtn").addEventListener("click", skipCurrent);
+}
+
+function renderScore(){
+  let correct = 0;
+  const bySection = {};
+  deck.forEach((q,i)=>{
+    const ans = userAnswers[i] || {correct:false, section:q.section};
+    if(!bySection[q.section]) bySection[q.section] = {correct:0,total:0};
+    bySection[q.section].total++;
+    if(ans.correct){ correct++; bySection[q.section].correct++; }
+  });
+  const total = deck.length;
+  const pct = Math.round((correct/total)*100);
+  const passed = pct >= PASS_PERCENT;
+  const timeUsed = TOTAL_TIME_SECONDS - timeLeft;
+
+  const sectionRows = Object.keys(bySection).map(sec=>{
+    const d = bySection[sec];
+    const p = Math.round((d.correct/d.total)*100);
+    return `
+      <div class="bd-row">
+        <div class="bd-top"><span>${sec}</span><span>${d.correct} / ${d.total}</span></div>
+        <div class="bd-bar"><div class="bd-fill" style="width:${p}%"></div></div>
+      </div>`;
+  }).join("");
+
+  const reviewItems = deck.map((q,i)=>{
+    const ans = userAnswers[i] || {selected:-1, correct:false};
+    const letters = ["A","B","C","D"];
+    const dir = q.dir === "rtl" ? "rtl" : "ltr";
+    const userAnsText = ans.selected === -1 ? "Skipped" : `${letters[ans.selected]}) ${q.options[ans.selected]}`;
+    return `
+      <div class="review-item">
+        <span class="review-tag">${q.section} · Q${i+1}</span>
+        <div class="rq" dir="${dir}">${q.question}</div>
+        <div class="ra ${ans.correct ? "right" : "wrong"}" dir="${dir}">Your answer: ${userAnsText}</div>
+        ${!ans.correct ? `<div class="ra right" dir="${dir}">Correct: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}</div>` : ""}
+        <div class="rex" dir="${dir}">${q.explanation}</div>
+      </div>`;
+  }).join("");
+
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="letterhead">
+      <div class="mark">FPSC · CSS · MPT</div>
+      <div class="title">Result Sheet</div>
+    </div>
+    <div class="subline">
+      <span>Time used: ${formatTime(timeUsed)}</span>
+      <span>${total} Questions</span>
+    </div>
+    <div class="sheet">
+      <div class="sheet-inner">
+        <div class="stamp-wrap">
+          <div class="stamp ${passed ? "pass" : "fail"}">
+            <div class="score-big">${correct}/${total}</div>
+            <div class="score-label">${pct}% · ${passed ? "PASS" : "BELOW PASSING"}</div>
+          </div>
+        </div>
+        <p class="verdict">You scored <b>${pct}%</b>. The real MPT's qualifying mark is <b>33%</b> — ${passed ? "you're clear of it on this set." : "keep drilling weak sections below to close the gap."}</p>
+
+        <div class="breakdown">
+          <h2>Section-Wise Breakdown</h2>
+          ${sectionRows}
+        </div>
+
+        <button class="review-toggle" id="reviewToggle">Show full answer review ↓</button>
+        <div class="review-list" id="reviewList">${reviewItems}</div>
+
+        <button class="primary" id="restartBtn" style="margin-top:18px;">Retake Exam (New Shuffle)</button>
+      </div>
+    </div>
+    <footer class="foot">CSS MPT PREP · QUIZ 2 · PRACTICE ONLY · NOT AN OFFICIAL FPSC DOCUMENT</footer>
+  `;
+
+  document.getElementById("reviewToggle").addEventListener("click", (e)=>{
+    const list = document.getElementById("reviewList");
+    const showing = list.classList.toggle("show");
+    e.target.textContent = showing ? "Hide full answer review ↑" : "Show full answer review ↓";
+  });
+  document.getElementById("restartBtn").addEventListener("click", startQuiz);
+}
+
+function renderStart(){
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="letterhead">
+      <div class="mark">FPSC · CSS · MPT</div>
+      <div class="title">Combined Practice Exam 2</div>
+    </div>
+    <div class="subline">
+      <span>Compiled From Full Study Notes</span>
+      <span>7 Sections</span>
+    </div>
+    <div class="sheet">
+      <div class="sheet-inner start">
+        <h1>Combined Section Test — Quiz 2</h1>
+        <p class="tagline">A fresh set of 100 multiple-choice questions drawn from every section of your CSS MPT notes — English, General Science &amp; Ability, Pakistan Affairs, Islamic Studies, Current Affairs, Urdu, and General Knowledge — with entirely new questions from Quiz 1, shuffled together into one mixed paper.</p>
+
+        <div class="meta-grid">
+          <div class="meta-cell"><div class="k">Questions</div><div class="v">100</div></div>
+          <div class="meta-cell"><div class="k">Time Allowed</div><div class="v">100 min</div></div>
+          <div class="meta-cell"><div class="k">Passing Mark</div><div class="v">33%</div></div>
+          <div class="meta-cell"><div class="k">Negative Marking</div><div class="v">None</div></div>
+        </div>
+
+        <div class="instructions">
+          <h2>Instructions</h2>
+          <ul>
+            <li>Questions are drawn from all seven sections and shuffled into a single combined paper — answer order and letter positions are randomised every time you start.</li>
+            <li>Tap an option to answer. The correct choice and a short explanation appear immediately, so this doubles as active revision, not just testing.</li>
+            <li>There's no penalty for a wrong answer — attempt every question, or use "Skip" if you genuinely don't know.</li>
+            <li>A 100-minute countdown mirrors the real MPT's 1-minute-per-question pace. The exam auto-submits if time runs out.</li>
+            <li>At the end, review your section-wise breakdown and a full answer key with explanations.</li>
+          </ul>
+        </div>
+
+        <button class="primary" id="startBtn">Begin Exam</button>
+      </div>
+    </div>
+    <footer class="foot">CSS MPT PREP · QUIZ 2 · PRACTICE ONLY · NOT AN OFFICIAL FPSC DOCUMENT</footer>
+  `;
+  document.getElementById("startBtn").addEventListener("click", startQuiz);
+}
+
+renderStart();
+</script>
+</body>
+</html>
